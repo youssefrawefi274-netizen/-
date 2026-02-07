@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Blackbox Style AI</title>
+<style>
+    body {
+        margin: 0;
+        background: #0f1117;
+        color: #fff;
+        font-family: Consolas, monospace;
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+    }
+
+    header {
+        padding: 15px;
+        background: #161b22;
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+    #chat {
+        flex: 1;
+        padding: 20px;
+        overflow-y: auto;
+    }
+
+    .msg {
+        margin-bottom: 15px;
+        line-height: 1.5;
+    }
+
+    .user {
+        color: #58a6ff;
+    }
+
+    .ai {
+        color: #3fb950;
+    }
+
+    footer {
+        display: flex;
+        padding: 15px;
+        background: #161b22;
+    }
+
+    textarea {
+        flex: 1;
+        background: #0d1117;
+        border: 1px solid #30363d;
+        color: white;
+        padding: 10px;
+        resize: none;
+        font-size: 14px;
+        border-radius: 6px;
+    }
+
+    button {
+        margin-left: 10px;
+        padding: 10px 20px;
+        background: #238636;
+        border: none;
+        color: white;
+        cursor: pointer;
+        border-radius: 6px;
+    }
+
+    button:hover {
+        background: #2ea043;
+    }
+</style>
+</head>
+<body>
+
+<header>⚡ Blackbox AI Clone</header>
+
+<div id="chat"></div>
+
+<footer>
+    <textarea id="input" rows="2" placeholder="Ask me for code..."></textarea>
+    <button onclick="send()">Send</button>
+</footer>
+
+<script>
+function send() {
+    const input = document.getElementById("input");
+    const chat = document.getElementById("chat");
+    const text = input.value.trim();
+    if (!text) return;
+
+    chat.innerHTML += `<div class="msg user">🧑‍💻 ${text}</div>`;
+    input.value = "";
+
+    // Fake AI response (placeholder)
+    setTimeout(() => {
+        chat.innerHTML += `<div class="msg ai">🤖 Here is your code example...<br><br>
+<pre>
+function hello() {
+  console.log("Hello World");
+}
+</pre>
+</div>`;
+        chat.scrollTop = chat.scrollHeight;
+    }, 600);
+}
+</script>
+
+</body>
+</html>
